@@ -16,23 +16,16 @@ Python dependencies:
 
 `python3.7 -m pip install python-telegram-bot bs4 googletrans`
 
-**Setup:**
+**Files requiring edit:**
+config.json.example --> Rename to config.json then edit.
+start.sh --> Requires execute permission. Can be done with `chmod` command.
+begonethbot.service --> Edit and then copy to /etc/systemd/system/
 
-The first step is to either clone the repository or unzip the files to a directory on your host system. 
-Once complete you should rename config.json.example to config.json and open the file for editing. You should see this:
+**Setting up as a service:**
 
-`{
-  "botauthtoken": "<insert auth token here>",
-  "debugmode": false,
-  "database": {
-    "enabled": true,
-    "filename": "database"
-  }
-}`
-
-The only value here that **needs** changing is the `botauthtoken`
-If you do not have an authorization token for a telegram bot, got to @botfather on telegram to generate one.
-
-
-
-
+Once begonethbot.service has been edited and copied to /etc/systemd/system/
+Start the service with:
+`systemctl daemon-reload`
+`systemctl start begonethbot.service`
+and if you want it to run on system boot:
+`systemctl enable begonethbot.service`
